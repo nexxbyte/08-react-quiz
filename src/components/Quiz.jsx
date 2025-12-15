@@ -6,6 +6,7 @@ import Summary from "./Summary.jsx";
 
 export default function Quiz() {
 	const [userAnswers, setUserAnswers] = useState([]);
+	const [quizStart, setQuizStart] = useState(false);
 
 	const activeQuestionIndex = userAnswers.length;
 	const quizIsComplete = activeQuestionIndex === QUESTIONS.length;
@@ -22,14 +23,24 @@ export default function Quiz() {
 		return <Summary userAnswers={userAnswers} />;
 	}
 
+	function handleQuizStart() {
+		setQuizStart(true);
+	}
+
 	return (
 		<section id="quiz">
-			<Question
-				key={activeQuestionIndex}
-				index={activeQuestionIndex}
-				onSelectAnswer={handleSelectAnswer}
-				onSkipAnswer={handleSkipAnswer}
-			/>
+			{quizStart ? (
+				<Question
+					key={activeQuestionIndex}
+					index={activeQuestionIndex}
+					onSelectAnswer={handleSelectAnswer}
+					onSkipAnswer={handleSkipAnswer}
+				/>
+			) : (
+				<div id="quiz-start">
+					<button onClick={handleQuizStart}>Start Quiz</button>
+				</div>
+			)}
 		</section>
 	);
 }

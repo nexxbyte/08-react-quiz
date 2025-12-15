@@ -335,3 +335,18 @@ header h1 {
 		transform: translateY(0);
 	}
 }
+
+#quiz-start button {
+	padding: 1rem 2rem;
+	border-radius: 50px;
+	border: 0;
+	background: #5af59d;
+	font-size: 1.1rem;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+#quiz-start button:hover {
+	background: #054e37;
+	color: white;
+}
